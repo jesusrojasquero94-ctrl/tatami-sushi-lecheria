@@ -14,7 +14,7 @@ Todo está en el bloque `CONFIG` de `index.html`:
 - `DISHES`: nombre, palabra gigante, color de fondo, descripción e imagen de cada plato.
 - `MENU`: categorías y platos de la carta.
 
-## Imágenes (Higgsfield)
+## Imágenes (Gemini)
 Coloca las fotos en `img/` con estos nombres; si una no existe, el sitio muestra la ilustración SVG:
 
 | Archivo | Uso |
