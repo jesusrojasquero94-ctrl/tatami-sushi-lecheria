@@ -40,6 +40,17 @@ details summary{font-family:"Anton";font-size:22px;text-transform:uppercase;curs
 details summary::after{content:"+";color:var(--accent)}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);line-height:1.6;margin-top:10px;max-width:640px}
+.space-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--ink2);margin-bottom:6px}
+.space-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.space-photo.on img{transform:scale(1)}
+.space-photo figcaption{position:absolute;left:18px;bottom:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;background:rgba(14,13,12,.6);backdrop-filter:blur(6px);padding:8px 14px;border-radius:99px}
+.gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:clamp(50px,7vw,90px)}
+.gallery figure{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--ink2)}
+.gallery figure:first-child{aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:18px;bottom:16px;font-family:"Anton";font-size:24px;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+@media (max-width:900px){.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:span 2;aspect-ratio:4/3}}
 @media (max-width:900px){.res-wrap{grid-template-columns:1fr}.map{aspect-ratio:4/3}}
 </style>
 </head>
@@ -68,10 +79,16 @@ details p{color:var(--muted);line-height:1.6;margin-top:10px;max-width:640px}
         <button class="btn btn-light" type="submit" style="justify-content:center;margin-top:8px">Confirmar por WhatsApp →</button>
       </form>
       <div class="info">
+        <figure class="space-photo reveal"><img src="img/rest-salon.webp" alt="Salón del restaurante" onerror="this.parentNode.remove()"><figcaption>Nuestro salón</figcaption></figure>
         <div class="info-card reveal"><h3>Dirección</h3><p>Av. Principal de Lechería<br>Lechería, Anzoátegui, Venezuela</p></div>
         <div class="info-card reveal"><h3>Horario</h3><p>Martes a domingo · 12:00 – 23:00<br>Lunes cerrado</p></div>
         <div class="info-card reveal"><h3>Eventos privados</h3><p>Grupos desde 10 personas, menú omakase y barra exclusiva. Escríbenos con la fecha y el número de invitados.</p></div>
       </div>
+    </div>
+    <div class="gallery">
+      <figure class="reveal"><img src="img/rest-terraza.webp" alt="Terraza" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Terraza</figcaption></figure>
+      <figure class="reveal" style="transition-delay:.1s"><img src="img/rest-barra.webp" alt="Barra de sushi" loading="lazy" onerror="this.parentNode.remove()"><figcaption>La barra</figcaption></figure>
+      <figure class="reveal" style="transition-delay:.2s"><img src="img/exp-eventos.webp" alt="Eventos privados" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Eventos</figcaption></figure>
     </div>
     <div class="map reveal" id="mapa"><iframe loading="lazy" title="Mapa Tatami Sushi Bar Lechería" src="https://www.google.com/maps?q=Tatami+Sushi+Bar+Lecheria+Anzoategui&output=embed"></iframe></div>
   </section>
