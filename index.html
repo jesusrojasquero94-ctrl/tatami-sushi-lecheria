@@ -32,19 +32,17 @@
 <meta name="twitter:image" content="https://sushi.qiuagency.com/assets/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1796659995">
+<link rel="stylesheet" href="assets/css/site.css?v=1796660121">
 <style>
 /* ===== Scroll-driven hero ===== */
 .scrolly{position:relative;background:radial-gradient(120% 95% at 55% 45%,var(--bg),var(--bg2))}
 .sticky{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden}
 .sticky::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 55% 50%,rgba(255,255,255,.18),transparent 70%),radial-gradient(90% 70% at 50% 120%,rgba(0,0,0,.45),transparent 60%);pointer-events:none}
 .bigword{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font-family:"Anton";line-height:.85;letter-spacing:-.01em;color:rgba(255,255,255,.92);white-space:nowrap;pointer-events:none;display:flex;will-change:transform}
-.bigword span{display:inline-block;transition:transform .8s var(--ease),opacity .6s}
-.bigword.out span{transform:translateY(45%);opacity:0}
+.bigword span{display:inline-block;transition:transform 1.2s cubic-bezier(.33,1,.68,1),opacity 1s ease,filter 1s ease}
+.bigword.out span{transform:translateY(14%) scale(.96);opacity:0;filter:blur(10px);transition-duration:.55s}
 .stage{position:absolute;left:50%;top:50%;width:min(58vh,38vw,560px);aspect-ratio:1;transform:translate(-50%,-46%)}
-.plate-wrap{position:absolute;inset:0;transition:transform 1s var(--ease),opacity .6s}
-.plate-wrap.out{transform:scale(.6) translateY(30%);opacity:0}
-.plate-wrap.in{transform:scale(.8) translateY(-30%);opacity:0;transition:none}
+.plate-wrap{position:absolute;inset:0}
 .plate-spin{position:absolute;inset:0;will-change:transform}
 .plate-spin svg,.plate-spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
 .floaters{position:absolute;inset:0;pointer-events:none}
@@ -59,7 +57,9 @@
 .hero-copy p{color:rgba(255,255,255,.82);font-size:15px;line-height:1.55;margin-bottom:22px}
 .hero-copy .row{display:flex;gap:10px;flex-wrap:wrap}
 .copy-anim{transition:opacity .45s,transform .6s var(--ease)}
-.copy-anim.out{opacity:0;transform:translateY(14px)}
+.copy-anim{transition:opacity .9s ease,transform 1.1s cubic-bezier(.33,1,.68,1),filter .9s ease}
+.copy-anim.out{opacity:0;transform:translateY(10px);filter:blur(6px);transition-duration:.45s}
+.sweep{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 38%,rgba(255,240,220,.28) 50%,transparent 62%);background-size:260% 100%;mix-blend-mode:soft-light}
 .dish-nav{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .dish-nav button{display:flex;align-items:center;gap:12px;justify-content:flex-end;font-size:13px;font-weight:500;opacity:.55;padding:6px 0;transition:opacity .25s}
 .dish-nav button::after{content:"";width:18px;height:2px;background:currentColor;transition:width .4s var(--ease)}
@@ -111,7 +111,7 @@
 </style>
 </head>
 <body data-page="home">
-<div class="soy" id="soy"></div>
+
 
 <main>
 <section class="scrolly" id="scrolly">
@@ -131,6 +131,7 @@
     <nav class="dish-nav" id="dishnav" aria-label="Platos"></nav>
     <div class="scroll-hint" id="hint"><i></i>Desliza</div>
     <div class="step-bar" id="steps"></div>
+    <div class="sweep" id="sweep"></div>
     <div class="belt" aria-label="Cinta de sushi"><div class="belt-track" id="belt"></div></div>
   </div>
 </section>
@@ -163,8 +164,8 @@
 </section>
 </main>
 
-<script src="assets/js/data.js?v=1796659995"></script>
-<script src="assets/js/site.js?v=1796659995"></script>
+<script src="assets/js/data.js?v=1796660121"></script>
+<script src="assets/js/site.js?v=1796660121"></script>
 <script>
 (() => {
 const {DISHES, plateSVG, ING, FL_POS, R} = window.T;
@@ -200,24 +201,25 @@ function render(i){
   document.documentElement.style.setProperty("--bg", d.bg);
   document.documentElement.style.setProperty("--accent", i===5 ? "#E4572E" : d.bg);
 }
-function soyWipe(){
-  $("#soy").animate([{clipPath:"circle(0% at 50% 100%)"},{clipPath:"circle(150% at 50% 100%)",offset:.5},{clipPath:"circle(150% at 50% 100%)",opacity:1,offset:.6},{clipPath:"circle(150% at 50% 100%)",opacity:0}],{duration:1000,easing:"cubic-bezier(.65,0,.35,1)"});
-}
 function go(i){
   if (i === cur) return;
   if (busy){ pending = i; return; }
   if (cur === -1){ cur = i; render(i); return; }
-  busy = true; soyWipe();
+  busy = true;
+  /* the current plate dissolves while the next one comes into focus */
+  const ghost = spin.cloneNode(true); ghost.removeAttribute("id");
+  plate.appendChild(ghost);
+  const tf = spin.style.transform || "none";
+  ghost.animate([{opacity:1,filter:"blur(0px)",transform:tf},{opacity:0,filter:"blur(10px)",transform:tf + " scale(.94)"}],{duration:1100,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"}).onfinish = () => ghost.remove();
   dip(); exitIngredients();
-  [plate,bigword,$("#copy")].forEach(el => el.classList.add("out"));
+  bigword.classList.add("out"); $("#copy").classList.add("out");
+  $("#sweep").animate([{opacity:0,backgroundPosition:"130% 0"},{opacity:1,offset:.5},{opacity:0,backgroundPosition:"-130% 0"}],{duration:1500,easing:"cubic-bezier(.45,0,.55,1)"});
   setTimeout(() => {
     cur = i; render(i);
-    plate.classList.remove("out"); plate.classList.add("in");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      plate.classList.remove("in"); bigword.classList.remove("out"); $("#copy").classList.remove("out");
-    }));
-    setTimeout(() => { busy = false; if (pending !== null && pending !== cur){ const p = pending; pending = null; go(p); } else pending = null; }, 650);
-  }, 480);
+    spin.animate([{opacity:0,filter:"blur(10px)",transform:(spin.style.transform||"") + " scale(1.06)"},{opacity:1,filter:"blur(0px)",transform:spin.style.transform||"none"}],{duration:1200,easing:"cubic-bezier(.33,1,.68,1)"});
+    requestAnimationFrame(() => requestAnimationFrame(() => { bigword.classList.remove("out"); $("#copy").classList.remove("out"); }));
+    setTimeout(() => { busy = false; if (pending !== null && pending !== cur){ const p = pending; pending = null; go(p); } else pending = null; }, 700);
+  }, 420);
 }
 function scrollToStep(i){
   const total = scrolly.offsetHeight - innerHeight;
@@ -239,20 +241,22 @@ function spawnIngredients(d, di){
     const el = document.createElement("div"); el.className = "fl"; el.style.setProperty("--s", size + "px");
     el.innerHTML = `<img src="${ING_IMG(name)}" alt="">`;
     floaters.appendChild(el);
-    const start = 2.4 + Math.random();
-    parts.push({el, a, rf, size, x: g.cx + Math.cos(a)*g.R*start, y: g.cy + Math.sin(a)*g.R*start - g.R, vx:0, vy:0,
-      rot: R(-180,180), vr: 0, tr: R(-35,35), sc: 1, out:false, delay: k*70, born: performance.now(), wob: R(0,6.28)});
+    const sp = R(6,10);
+    parts.push({el, a, rf, size, x: g.cx + Math.cos(a)*g.R*.3, y: g.cy + Math.sin(a)*g.R*.3, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp,
+      rot: R(-90,90), vr: R(-4,4), tr: R(-35,35), sc: .35, out:false, delay: 380 + k*60, born: performance.now(), wob: R(0,6.28)});
   });
 }
-function exitIngredients(){ const now = performance.now(); parts.forEach(p => { p.out = true; p.outAt = now; }); }
+function exitIngredients(){ const now = performance.now(), g = geo(); parts.forEach(p => { p.out = true; p.outAt = now; const a = Math.atan2(p.y - g.cy, p.x - g.cx); p.vx = Math.cos(a)*R(1.5,3); p.vy = Math.sin(a)*R(1.5,3); }); }
 function stepParts(t, local){
   const g = geo();
-  parts = parts.filter(p => { if (p.out && t - p.outAt > 700){ p.el.remove(); return false; } return true; });
+  parts = parts.filter(p => { if (p.out && t - p.outAt > 1100){ p.el.remove(); return false; } return true; });
   parts.forEach(p => {
     if (t - p.born < p.delay) { p.el.style.opacity = 0; return; }
+    if (p.out){ const q = Math.min((t - p.outAt)/1000, 1); p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr*.3; p.sc += (.85 - p.sc)*.03;
+      p.el.style.opacity = 1 - q*q*(3-2*q); p.el.style.transform = `translate(${p.x - p.size/2}px, ${p.y - p.size/2}px) rotate(${p.rot}deg) scale(${p.sc})`; return; }
     p.el.style.opacity = 1;
     let tx, ty, ts = 1;
-    if (p.out){ tx = g.cx; ty = g.cy; ts = 0.15; }
+    if (false){}
     else {
       const orbit = p.a + (local - 0.5) * 0.5 + Math.sin(t/1600 + p.wob) * 0.04;
       const rr = g.R * (p.rf + Math.sin(t/1300 + p.wob) * 0.025);
@@ -262,11 +266,11 @@ function stepParts(t, local){
     const dx = p.x - mxp, dy = p.y - myp, dist = Math.hypot(dx, dy), rad = g.R * 0.55;
     let fx = 0, fy = 0;
     if (dist < rad && dist > 1){ const f = (rad - dist) / rad * 2.4; fx = dx/dist*f; fy = dy/dist*f; p.vr += (dx > 0 ? 1 : -1) * f * 0.6; }
-    const k = p.out ? 0.09 : 0.045, damp = p.out ? 0.25 : 0.12;
+    const age = (t - p.born - p.delay)/1000, k = age < 1.3 ? 0.014 : 0.04, damp = age < 1.3 ? 0.05 : 0.12;
     p.vx += (tx - p.x) * k + fx; p.vy += (ty - p.y) * k + fy;
     p.vx *= 1 - damp; p.vy *= 1 - damp; p.x += p.vx; p.y += p.vy;
     p.vr += (p.tr - p.rot) * 0.02; p.vr *= 0.88; p.rot += p.vr;
-    p.sc += (ts - p.sc) * 0.12;
+    p.sc += (ts - p.sc) * 0.05;
     p.el.style.transform = `translate(${p.x - p.size/2}px, ${p.y - p.size/2}px) rotate(${p.rot}deg) scale(${p.sc})`;
   });
 }

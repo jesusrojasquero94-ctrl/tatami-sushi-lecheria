@@ -59,7 +59,7 @@ const footer = `
   <button class="to-top" id="toTop" aria-label="Volver arriba">${ICON.up}</button>
 </div>
 <div class="demo"><b>Propuesta conceptual de diseño</b> — no es el sitio oficial de Tatami Sushi Bar. Platos e imágenes de muestra.</div>`;
-document.body.insertAdjacentHTML("afterbegin", header);
+document.body.insertAdjacentHTML("afterbegin", header + `<div class="curtain" id="curtain"><div class="c-logo"><img src="assets/logo-mark.svg" alt=""><b>TATAMI</b><small>SUSHI BAR · LECHERÍA</small></div></div>`);
 document.body.insertAdjacentHTML("beforeend", footer);
 
 const $ = s => document.querySelector(s);
@@ -77,6 +77,19 @@ addEventListener("load", () => movePill(curLink())); setTimeout(() => movePill(c
 (() => { const n = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Caracas"})), d = n.getDay(), h = n.getHours();
   const open = d !== 1 && h >= 12 && h < 23; const el = $("#openNow"); el.textContent = open ? "Abierto ahora" : "Cerrado ahora"; el.classList.toggle("closed", !open); })();
 $("#toTop").onclick = () => scrollTo({top:0, behavior:"smooth"});
+/* cinematic curtain: logo intro once per session, soft wipe between pages */
+const curtain = $("#curtain"), seen = sessionStorage.getItem("tatami_seen");
+if (seen) curtain.classList.add("quick");
+requestAnimationFrame(() => setTimeout(() => curtain.classList.add("up"), seen ? 60 : 1300));
+sessionStorage.setItem("tatami_seen", 1);
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  const href = a.getAttribute("href") || "";
+  if (!href || href.startsWith("#") || a.target === "_blank" || /^(https?:|mailto:|tel:)/.test(href) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); curtain.classList.add("quick"); curtain.classList.remove("up"); curtain.classList.add("down");
+  setTimeout(() => location.href = href, 620);
+});
+addEventListener("pageshow", e => { if (e.persisted){ curtain.classList.remove("down"); curtain.classList.add("up"); } });
 
 /* plate placeholders: <div data-plate="0"></div> */
 window.fillPlates = (root=document) => root.querySelectorAll("[data-plate]").forEach((el,k) => {

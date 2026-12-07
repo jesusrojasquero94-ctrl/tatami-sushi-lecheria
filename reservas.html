@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://sushi.qiuagency.com/assets/og-reservas.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1796659995">
+<link rel="stylesheet" href="assets/css/site.css?v=1796660121">
 <style>
 .res-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
 form.res{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;gap:16px}
@@ -117,7 +117,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:10px;max-width:640px}
     <details class="reveal"><summary>¿Opciones sin pescado crudo?</summary><p>Rolls tempura, yakimeshi, gyozas y ramen, además de opciones vegetarianas.</p></details>
   </section>
 </main>
-<script src="assets/js/data.js?v=1796659995"></script>
+<script src="assets/js/data.js?v=1796660121"></script>
 <script>
 document.querySelector(".chips").innerHTML = ["2","3","4","5","6","8+"].map((p,i) => `<input type="radio" name="p" id="p${i}" value="${p}"${i===0?" checked":""}><label for="p${i}">${p}</label>`).join("");
 const dIn = document.querySelector('input[name="d"]'); dIn.min = new Date().toISOString().slice(0,10);
@@ -127,6 +127,6 @@ document.getElementById("resform").addEventListener("submit", e => {
   open(`https://wa.me/${window.T.WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
 });
 </script>
-<script src="assets/js/site.js?v=1796659995"></script>
+<script src="assets/js/site.js?v=1796660121"></script>
 </body>
 </html>
