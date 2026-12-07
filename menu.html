@@ -8,94 +8,72 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0A0908">
-<meta property="og:title" content="Menú · Tatami Sushi Bar Lechería">
+<meta name="theme-color" content="#0F0D0C">
+<meta property="og:title" content="Tatami Sushi Bar · Lechería — Propuesta conceptual">
+<meta property="og:description" content="Sushi nikkei en Lechería. Propuesta de sitio web por QIU Agency.">
 <meta property="og:image" content="https://sushi.qiuagency.com/assets/og.jpg">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1796657859">
 <style>
-.cats{position:sticky;top:0;z-index:30;display:flex;gap:34px;padding:22px var(--pad);background:linear-gradient(rgba(10,9,8,.95),rgba(10,9,8,.8));backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.cats a{flex:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);padding:6px 0;position:relative;transition:color .3s}
-.cats a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .5s var(--ease)}
-.cats a.active{color:var(--cream)}
-.cats a.active::after{transform:scaleX(1)}
-.cat{padding:clamp(90px,11vw,150px) var(--pad) 0;scroll-margin-top:70px}
-.cat-head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:30px;margin-bottom:30px}
-.cat-head .n{font-family:var(--serif);font-size:20px;color:var(--gold)}
+.cats{position:sticky;top:76px;z-index:30;display:flex;gap:8px;padding:14px var(--pad);background:rgba(14,13,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:500;transition:all .25s}
+.cats a.active{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.cat{padding:clamp(70px,9vw,120px) var(--pad) 0;scroll-margin-top:140px}
+.cat-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
 .cat-head .h2{margin:0}
-.cat-head .jp{font-family:var(--jp);font-size:46px;color:var(--dim);font-weight:800}
-.row{position:relative;display:grid;grid-template-columns:70px 1fr auto;gap:30px;align-items:baseline;padding:30px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row .ix{font-family:var(--serif);font-size:15px;color:var(--dim)}
-.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,52px);line-height:1;transition:transform .7s var(--ease),color .4s}
-.row h3 em{font-style:italic}
-.row p{color:var(--muted);font-size:15px;line-height:1.6;margin-top:10px;max-width:560px}
-.row .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:99px;padding:6px 12px;white-space:nowrap}
-.row::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
-@media (hover:hover){.row:hover h3{transform:translateX(26px);color:var(--gold2)}.row:hover::before{transform:scaleX(1)}}
-.preview{position:fixed;left:0;top:0;z-index:40;width:300px;aspect-ratio:1;pointer-events:none;opacity:0;scale:.6;transition:opacity .45s,scale .6s var(--ease)}
-.preview.on{opacity:1;scale:1}
-.preview .thumb{position:absolute;inset:0;filter:drop-shadow(0 40px 50px rgba(0,0,0,.7))}
-.note{color:var(--dim);font-size:13px;padding:50px var(--pad) 0}
-.row .mthumb{display:none}
-@media (max-width:900px){.row{grid-template-columns:1fr auto;gap:14px}.row .ix{display:none}.row .mthumb{display:block;width:84px;aspect-ratio:1;grid-row:span 2}.preview{display:none}.cat-head .jp{display:none}.cat-head{grid-template-columns:auto 1fr}}
+.cat-head .n{font-family:"Anton";font-size:clamp(60px,8vw,120px);color:transparent;-webkit-text-stroke:1.5px var(--line);line-height:.8}
+.dish-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.dish{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;padding:20px;border-radius:24px;background:var(--ink2);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .3s}
+.dish:hover{transform:translateY(-4px);border-color:rgba(243,237,226,.3)}
+.dish .thumb{width:150px;aspect-ratio:1;transition:transform 1.2s var(--ease)}
+.dish:hover .thumb{transform:rotate(40deg)}
+.dish h3{font-family:"Anton";font-size:26px;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dish h3 small{font-family:"DM Sans";font-size:10px;letter-spacing:.14em;padding:4px 9px;border-radius:99px;background:var(--accent);color:#fff}
+.dish p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:6px}
+.note{color:var(--muted);font-size:13px;padding:40px var(--pad) 0}
+@media (max-width:900px){.dish-grid{grid-template-columns:1fr}.dish{grid-template-columns:96px 1fr;gap:16px}.dish .thumb{width:96px}.cats{top:72px}}
 </style>
 </head>
 <body data-page="menu" data-dish="0">
 <main>
   <header class="page-head">
-    <div class="beam"></div>
-    <div class="kanji">献立</div>
-    <div class="head-plate" data-plate="0" data-spin="0.06"></div>
-    <span class="eyebrow reveal">La carta</span>
-    <h1 class="display split" style="margin-top:22px">El <em>menú</em></h1>
-    <p class="lead reveal">Rolls de la casa, tiraditos, nigiris y platos calientes. Pasa el cursor sobre un plato para verlo.</p>
+    <div class="head-plate" data-plate="0" data-spin="0.08"></div>
+    <span class="eyebrow" style="color:#fff;opacity:.85;position:relative;z-index:2">La carta</span>
+    <h1 class="h1 split">Menú</h1>
+    <p class="lead reveal">Rolls de la casa, tiraditos, nigiris y platos calientes. Desliza por categoría o toca una para saltar.</p>
   </header>
   <nav class="cats" id="cats" aria-label="Categorías"></nav>
   <div id="sections"></div>
   <p class="note">Platos de muestra para la propuesta. Precios y disponibilidad se confirman con el restaurante.</p>
-  <section class="blk"><div class="cta reveal"><span class="eyebrow">¿Ya elegiste?</span><h2 class="h2 split">Reserva tu <em>mesa</em></h2><a href="reservas.html" class="btn btn-gold" data-cursor="Reservar">Reservar <span class="arr">→</span></a></div></section>
+  <section class="blk"><div class="cta-band reveal"><div><span class="eyebrow" style="color:#fff;opacity:.85">¿Ya sabes qué pedir?</span><h2 class="h2 split">Reserva<br>tu mesa.</h2></div><a href="reservas.html" class="btn btn-light">Reservar →</a></div></section>
 </main>
-<div class="preview" id="preview"><div class="thumb" id="pthumb"></div></div>
-<script src="assets/js/data.js?v=10"></script>
+<script src="assets/js/data.js?v=1796657859"></script>
 <script>
 (() => {
-const {MENU} = window.T, jp = {"Rolls":"巻","Tiraditos & Crudos":"刺","Nigiri & Sashimi":"握","Calientes":"温"};
+const {MENU} = window.T;
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-");
 const cats = Object.keys(MENU);
 document.getElementById("cats").innerHTML = cats.map(c => `<a href="#${slug(c)}">${c}</a>`).join("");
-let idx = 0;
 document.getElementById("sections").innerHTML = cats.map((c,ci) => `
   <section class="cat" id="${slug(c)}">
-    <div class="cat-head"><span class="n">0${ci+1}</span><h2 class="h2 split">${c}</h2><span class="jp">${jp[c]||""}</span></div>
-    ${MENU[c].map(([n,d,t,ix]) => { idx++; const w = n.split(" "); return `
-      <article class="row reveal" data-dish="${ix}" data-cursor="Ver">
-        <span class="ix">${String(idx).padStart(2,"0")}</span>
-        <div class="mthumb thumb" data-plate="${ix}"></div>
-        <div><h3><em>${w[0]}</em> ${w.slice(1).join(" ")}</h3><p>${d}</p></div>
-        ${t ? `<span class="tag">${t}</span>` : "<span></span>"}
-      </article>`; }).join("")}
+    <div class="cat-head"><h2 class="h2 split">${c}</h2><span class="n">0${ci+1}</span></div>
+    <div class="dish-grid">${MENU[c].map(([n,d,t,ix],k) => `
+      <article class="dish reveal" style="transition-delay:${(k%2)*90}ms">
+        <div class="thumb" data-plate="${ix}"></div>
+        <div><h3>${n}${t?`<small>${t.toUpperCase()}</small>`:""}</h3><p>${d}</p></div>
+      </article>`).join("")}</div>
   </section>`).join("");
 })();
 </script>
-<script src="assets/js/site.js?v=10"></script>
+<script src="assets/js/site.js?v=1796657859"></script>
 <script>
 (() => {
-const {DISHES, plateSVG} = window.T;
 const links = [...document.querySelectorAll("#cats a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
-links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); const t = document.querySelector(a.getAttribute("href")); window.lenis ? lenis.scrollTo(t, {offset:-60}) : t.scrollIntoView({behavior:"smooth"}); }, true));
-const spy = () => { let k = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < 200) k = i; }); links.forEach((a,i) => a.classList.toggle("active", i===k)); };
+const spy = () => { let k = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < 220) k = i; }); links.forEach((a,i) => a.classList.toggle("active", i===k)); };
 addEventListener("scroll", spy, {passive:true}); spy();
-const pv = document.getElementById("preview"), pt = document.getElementById("pthumb"); let px = 0, py = 0, tx = 0, ty = 0, vel = 0, shown = -1;
-addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; }, {passive:true});
-document.querySelectorAll(".row").forEach(r => {
-  r.addEventListener("pointerenter", () => { const i = +r.dataset.dish; if (i !== shown){ const d = DISHES[i]; pt.innerHTML = plateSVG(d,"pv"+i) + `<img src="${d.img}" alt="">`; shown = i; document.documentElement.style.setProperty("--glow", d.glow); } pv.classList.add("on"); });
-  r.addEventListener("pointerleave", () => pv.classList.remove("on"));
-});
-(function loop(){ const dx = tx - px; px += dx * .12; py += (ty - py) * .12; vel += (dx*.05 - vel) * .15;
-  pv.style.transform = `translate(${px + 60}px, ${py - 150}px) rotate(${Math.max(-14, Math.min(14, vel))}deg)`; requestAnimationFrame(loop); })();
 })();
 </script>
 </body>
