@@ -6,12 +6,21 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tatami Sushi Bar · Lechería — Propuesta conceptual</title>
 <meta name="description" content="Propuesta conceptual de sitio web para Tatami Sushi Bar, Lechería, Anzoátegui.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0F0D0C">
+<meta property="og:title" content="Tatami Sushi Bar · Lechería — Propuesta conceptual">
+<meta property="og:description" content="Sushi nikkei en Lechería. Propuesta de sitio web por QIU Agency.">
+<meta property="og:image" content="https://sushi.qiuagency.com/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
 /* ===== Scroll-driven hero ===== */
-.scrolly{position:relative;background:var(--bg);transition:background .9s var(--ease)}
+.scrolly{position:relative;background:radial-gradient(120% 95% at 55% 45%,var(--bg),var(--bg2))}
 .sticky{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden}
 .sticky::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 55% 50%,rgba(255,255,255,.18),transparent 70%),radial-gradient(90% 70% at 50% 120%,rgba(0,0,0,.45),transparent 60%);pointer-events:none}
 .bigword{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font-family:"Anton";line-height:.85;letter-spacing:-.01em;color:rgba(255,255,255,.92);white-space:nowrap;pointer-events:none;display:flex;will-change:transform}
@@ -24,13 +33,10 @@
 .plate-spin{position:absolute;inset:0;will-change:transform}
 .plate-spin svg,.plate-spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
 .floaters{position:absolute;inset:0;pointer-events:none}
-.fl{position:absolute;width:var(--s);height:var(--s);transition:opacity .6s;will-change:transform}
-.fl i{display:block;width:100%;height:100%;animation:bob var(--d) ease-in-out infinite alternate}
-.fl svg{width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
-@keyframes bob{from{transform:translateY(-10px) rotate(-8deg)}to{transform:translateY(12px) rotate(10deg)}}
-.floaters.out .fl{opacity:0}
-.chopsticks{position:absolute;right:16%;top:6%;width:min(26vw,300px);transform-origin:90% 10%;transform:rotate(28deg);transition:transform .7s var(--ease);pointer-events:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
-.chopsticks.dip{transform:rotate(16deg) translate(-50px,70px)}
+.fl{position:absolute;left:0;top:0;width:var(--s);will-change:transform;pointer-events:none}
+.fl img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35)) drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.chop{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none;will-change:transform}
+.chop img{position:absolute;max-width:none;filter:drop-shadow(-10px 26px 18px rgba(0,0,0,.45))}
 .hero-copy{position:absolute;left:var(--pad);bottom:160px;max-width:min(360px,27vw);z-index:5;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 .kicker::before{content:"";width:26px;height:2px;background:currentColor}
@@ -81,7 +87,6 @@
   .dish-nav,.hero-copy p{display:none}
   .stage{width:min(82vw,430px);top:44%}
   .hero-copy{bottom:120px;right:18px;max-width:none}
-  .chopsticks{right:-4%;top:12%;width:42vw}
   .bigword{top:27%}
   .scroll-hint{display:none}
   .step-bar{bottom:128px;left:auto;right:18px;transform:none}
@@ -99,13 +104,7 @@
     <div class="bigword" id="bigword"></div>
     <div class="floaters" id="floaters"></div>
     <div class="stage"><div class="plate-wrap" id="plate"><div class="plate-spin" id="spin"></div></div></div>
-    <svg class="chopsticks" id="chop" viewBox="0 0 300 300" aria-hidden="true">
-      <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#2a1a10"/><stop offset=".5" stop-color="#4a2e1c"/><stop offset="1" stop-color="#1c110a"/></linearGradient></defs>
-      <rect x="40" y="132" width="260" height="11" rx="5.5" fill="url(#wood)" transform="rotate(-12 170 137)"/>
-      <rect x="40" y="152" width="260" height="11" rx="5.5" fill="url(#wood)" transform="rotate(-4 170 157)"/>
-      <rect x="236" y="104" width="40" height="11" rx="2" fill="#C9A15A" transform="rotate(-12 170 137)"/>
-      <rect x="236" y="150" width="40" height="11" rx="2" fill="#C9A15A" transform="rotate(-4 170 157)"/>
-    </svg>
+    <div class="chop" id="chop"><img src="img/ing/chopsticks.webp" alt="" id="chopimg"></div>
     <div class="hero-copy">
       <div class="copy-anim" id="copy">
         <div class="kicker" id="kick"></div>
@@ -185,7 +184,7 @@ function render(i){
   spin.innerHTML = plateSVG(d,"h"+i) + `<img src="${d.img}" alt="${d.name}" onerror="this.remove()">`;
   fitWord(i);
   bigword.innerHTML = [...d.word].map((ch,k) => `<span style="transition-delay:${k*40}ms">${ch}</span>`).join("");
-  floaters.innerHTML = d.fl.map((t,k) => { const p = FL_POS[k]; return `<div class="fl" data-depth="${(k%3+1)*.5}" style="left:${p[0]}%;top:${p[1]}%;--s:${p[2]}px"><i style="--d:${R(2.6,4.6).toFixed(1)}s">${ING[t]}</i></div>`; }).join("");
+  spawnIngredients(d, i);
   $("#kick").textContent = `${d.tag} · ${String(i+1).padStart(2,"0")} / 0${N}`;
   $("#dname").textContent = d.name; $("#ddesc").textContent = d.desc;
   [...dishnav.children].forEach((b,k) => b.classList.toggle("active", k===i));
@@ -200,13 +199,13 @@ function go(i){
   if (busy){ pending = i; return; }
   if (cur === -1){ cur = i; render(i); return; }
   busy = true; soyWipe();
-  $("#chop").classList.add("dip");
-  [plate,bigword,floaters,$("#copy")].forEach(el => el.classList.add("out"));
+  dip(); exitIngredients();
+  [plate,bigword,$("#copy")].forEach(el => el.classList.add("out"));
   setTimeout(() => {
     cur = i; render(i);
     plate.classList.remove("out"); plate.classList.add("in");
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      plate.classList.remove("in"); bigword.classList.remove("out"); floaters.classList.remove("out"); $("#copy").classList.remove("out"); $("#chop").classList.remove("dip");
+      plate.classList.remove("in"); bigword.classList.remove("out"); $("#copy").classList.remove("out");
     }));
     setTimeout(() => { busy = false; if (pending !== null && pending !== cur){ const p = pending; pending = null; go(p); } else pending = null; }, 650);
   }, 480);
@@ -215,6 +214,79 @@ function scrollToStep(i){
   const total = scrolly.offsetHeight - innerHeight;
   scrollTo({top: scrolly.offsetTop + total * ((i + 0.5) / N), behavior:"smooth"});
 }
+
+
+/* ===== Photo ingredients with spring physics ===== */
+const ING_IMG = n => `img/ing/${n}.webp`;
+const stageEl = document.querySelector(".stage");
+let parts = [];
+const geo = () => { const r = stageEl.getBoundingClientRect(), sr = $("#sticky").getBoundingClientRect(); return {cx: r.left - sr.left + r.width/2, cy: r.top - sr.top + r.height/2, R: r.width/2}; };
+function spawnIngredients(d, di){
+  const g = geo(), n = d.fl.length, off = di * 0.9;
+  d.fl.forEach((name,k) => {
+    const a = off + k / n * Math.PI * 2 + R(-.18,.18);
+    const rf = [1.08, 1.36, 0.92, 1.24, 1.5, 1.0][k % 6];
+    const size = Math.round(g.R * [0.34, 0.26, 0.22, 0.3, 0.2, 0.24][k % 6]);
+    const el = document.createElement("div"); el.className = "fl"; el.style.setProperty("--s", size + "px");
+    el.innerHTML = `<img src="${ING_IMG(name)}" alt="">`;
+    floaters.appendChild(el);
+    const start = 2.4 + Math.random();
+    parts.push({el, a, rf, size, x: g.cx + Math.cos(a)*g.R*start, y: g.cy + Math.sin(a)*g.R*start - g.R, vx:0, vy:0,
+      rot: R(-180,180), vr: 0, tr: R(-35,35), sc: 1, out:false, delay: k*70, born: performance.now(), wob: R(0,6.28)});
+  });
+}
+function exitIngredients(){ const now = performance.now(); parts.forEach(p => { p.out = true; p.outAt = now; }); }
+function stepParts(t, local){
+  const g = geo();
+  parts = parts.filter(p => { if (p.out && t - p.outAt > 700){ p.el.remove(); return false; } return true; });
+  parts.forEach(p => {
+    if (t - p.born < p.delay) { p.el.style.opacity = 0; return; }
+    p.el.style.opacity = 1;
+    let tx, ty, ts = 1;
+    if (p.out){ tx = g.cx; ty = g.cy; ts = 0.15; }
+    else {
+      const orbit = p.a + (local - 0.5) * 0.5 + Math.sin(t/1600 + p.wob) * 0.04;
+      const rr = g.R * (p.rf + Math.sin(t/1300 + p.wob) * 0.025);
+      tx = g.cx + Math.cos(orbit) * rr; ty = g.cy + Math.sin(orbit) * rr * 0.92;
+    }
+    // mouse repulsion
+    const dx = p.x - mxp, dy = p.y - myp, dist = Math.hypot(dx, dy), rad = g.R * 0.55;
+    let fx = 0, fy = 0;
+    if (dist < rad && dist > 1){ const f = (rad - dist) / rad * 2.4; fx = dx/dist*f; fy = dy/dist*f; p.vr += (dx > 0 ? 1 : -1) * f * 0.6; }
+    const k = p.out ? 0.09 : 0.045, damp = p.out ? 0.25 : 0.12;
+    p.vx += (tx - p.x) * k + fx; p.vy += (ty - p.y) * k + fy;
+    p.vx *= 1 - damp; p.vy *= 1 - damp; p.x += p.vx; p.y += p.vy;
+    p.vr += (p.tr - p.rot) * 0.02; p.vr *= 0.88; p.rot += p.vr;
+    p.sc += (ts - p.sc) * 0.12;
+    p.el.style.transform = `translate(${p.x - p.size/2}px, ${p.y - p.size/2}px) rotate(${p.rot}deg) scale(${p.sc})`;
+  });
+}
+/* ===== Real chopsticks: rest, follow cursor near the plate, dip on change ===== */
+const chop = $("#chop"), chopImg = $("#chopimg");
+const TIPX = 0.959, TIPY = 0.988, NATIVE = Math.atan2(0.975*788, 0.891*799);
+let tipX = 0, tipY = 0, dipT = -1, bumped = false;
+function dip(){ dipT = performance.now(); bumped = false; }
+function stepChop(t){
+  const g = geo(), W = g.R * 1.35;
+  chopImg.style.width = W + "px"; chopImg.style.left = (-TIPX * W) + "px"; chopImg.style.top = (-TIPY * W * 788/799) + "px";
+  let gx = g.cx + g.R * 0.52, gy = g.cy - g.R * 0.58;                // resting over the plate rim
+  const near = Math.hypot(mxp - g.cx, myp - g.cy) < g.R * 1.25 && mouseIn;
+  if (near){ gx = mxp; gy = myp - 6; }                                  // hover where the cursor points
+  if (dipT > 0){
+    const e = (t - dipT) / 700;
+    if (e >= 1) dipT = -1;
+    else { const k = Math.sin(Math.min(e,1) * Math.PI); gx += (g.cx + g.R*0.08 - gx) * k; gy += (g.cy - gy) * k;
+      if (e > .45 && !bumped){ bumped = true; spin.animate([{scale:1},{scale:.965},{scale:1}],{duration:380,easing:"ease-out"}); } }
+  }
+  tipX += (gx - tipX) * 0.14; tipY += (gy - tipY) * 0.14;
+  const hx = g.cx + g.R * 2.1, hy = g.cy - g.R * 1.55;               // the "hand" stays up-right
+  const ang = Math.atan2(tipY - hy, tipX - hx) - NATIVE;
+  chop.style.transform = `translate(${tipX}px, ${tipY}px) rotate(${ang}rad)`;
+}
+let mxp = -9999, myp = -9999, mouseIn = false;
+$("#sticky").addEventListener("pointermove", e => { const r = $("#sticky").getBoundingClientRect(); mxp = e.clientX - r.left; myp = e.clientY - r.top; mouseIn = true; }, {passive:true});
+$("#sticky").addEventListener("pointerleave", () => { mouseIn = false; mxp = myp = -9999; });
+$("#sticky").addEventListener("click", e => { if (e.target.closest("button,a")) return; dip(); });
 
 let mx = 0, my = 0;
 addEventListener("pointermove", e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; }, {passive:true});
@@ -226,7 +298,7 @@ function frame(){
   go(i);
   spin.style.transform = `rotate(${p*540}deg)`;
   bigword.style.transform = `translate(calc(-50% + ${(0.5-local)*6}vw), -50%)`;
-  floaters.querySelectorAll(".fl").forEach(el => { const dp = +el.dataset.depth; el.style.transform = `translate(${mx*-60*dp}px, ${my*-60*dp + (local-0.5)*-120*dp}px)`; });
+  const now = performance.now(); stepParts(now, local); stepChop(now);
   belt.style.transform = `translateX(${-(p*N*112) - performance.now()*0.02 % (belt.scrollWidth/3)}px)`;
   [...steps.children].forEach((s,k) => s.firstChild.style.transform = `scaleX(${k<i?1:k===i?local:0})`);
   $("#hint").style.opacity = p > 0.02 ? 0 : 1;
@@ -243,7 +315,7 @@ addEventListener("keydown", e => {
 
 /* favorites */
 $("#favs").innerHTML = [0,3,4].map((ix,k) => { const d = DISHES[ix]; return `
-  <a href="menu.html" class="fav reveal" style="background:${d.bg};transition-delay:${k*120}ms">
+  <a href="menu.html" class="fav reveal" style="background:radial-gradient(120% 90% at 50% 30%,${d.bg},${d.bg2});transition-delay:${k*120}ms">
     <span class="tag">${d.tag}</span>
     <div class="thumb" data-plate="${ix}"></div>
     <div><h3>${d.name}</h3><p>${d.desc}</p></div>
