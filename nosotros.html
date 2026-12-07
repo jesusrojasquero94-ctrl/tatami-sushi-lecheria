@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nosotros · Tatami Sushi Bar Lechería — Propuesta conceptual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.manifesto{font-family:"Anton";font-size:clamp(34px,5vw,74px);line-height:1.08;text-transform:uppercase;max-width:1200px}
+.manifesto .wd{opacity:.14;transition:opacity .3s}
+.manifesto .wd.lit{opacity:1}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.pillar{border-top:1px solid var(--line);padding-top:24px}
+.pillar b{font-family:"Shippori Mincho";font-size:44px;color:var(--accent);display:block;margin-bottom:14px}
+.pillar h3{font-family:"Anton";font-size:28px;text-transform:uppercase;margin-bottom:8px}
+.pillar p{color:var(--muted);line-height:1.6}
+/* horizontal pinned gallery */
+.hscroll{position:relative}
+.hsticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hsticky .head{padding:0 var(--pad);margin-bottom:34px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.hsticky .head .h2{margin:0}
+.htrack{display:flex;gap:22px;padding:0 var(--pad);will-change:transform}
+.card{position:relative;flex:none;width:min(420px,78vw);aspect-ratio:3/4;border-radius:28px;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
+.card .num{position:absolute;top:26px;left:30px;font-family:"Anton";letter-spacing:.2em;font-size:14px}
+.card h3{font-family:"Anton";font-size:34px;text-transform:uppercase;margin-bottom:8px}
+.card p{color:rgba(255,255,255,.8);font-size:14.5px;line-height:1.55}
+.card .ph{position:absolute;inset:0;z-index:-3}
+.card .ph .thumb{position:absolute;width:120%;aspect-ratio:1;right:-40%;top:-15%;opacity:.9}
+.hbar{margin:34px var(--pad) 0;height:2px;background:var(--line)}
+.hbar b{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="about" data-dish="2">
+<main>
+  <header class="page-head">
+    <div class="head-plate" data-plate="2" data-spin="0.08"></div>
+    <span class="eyebrow" style="color:#fff;opacity:.85;position:relative;z-index:2">Nuestra historia</span>
+    <h1 class="h1 split">Nikkei<br>en Lechería</h1>
+    <p class="lead reveal">Una barra de sushi donde la técnica japonesa se cruza con los sabores del Caribe venezolano.</p>
+  </header>
+
+  <section class="blk">
+    <p class="manifesto" id="manifesto">Creemos que un buen roll empieza en el mercado, sigue en el cuchillo del itamae y termina en una mesa llena de amigos frente al mar de Lechería.</p>
+    <div class="pillars">
+      <div class="pillar reveal"><b>鮮</b><h3>Frescura</h3><p>Pesca del día seleccionada cada mañana. Si no está fresco, no sale a la barra.</p></div>
+      <div class="pillar reveal" style="transition-delay:.1s"><b>技</b><h3>Técnica</h3><p>Arroz preparado al punto, cortes precisos y salsas hechas en casa.</p></div>
+      <div class="pillar reveal" style="transition-delay:.2s"><b>和</b><h3>Sabor local</h3><p>Ají amarillo, plátano maduro y papelón: el Caribe dentro de cada pieza.</p></div>
+    </div>
+  </section>
+
+  <section class="hscroll" id="hscroll">
+    <div class="hsticky">
+      <div class="head"><div><span class="eyebrow">La experiencia</span><h2 class="h2">Más que una cena</h2></div><span class="eyebrow" style="color:var(--muted)">Desliza →</span></div>
+      <div class="htrack" id="htrack">
+        <article class="card"><span class="num">01</span><img src="img/exp-barra.webp" alt="" onerror="this.remove()"><div class="ph" style="background:#5a2416"><div class="thumb" data-plate="0"></div></div><h3>Barra del chef</h3><p>Siéntate frente al itamae y deja que la noche la decida el chef.</p></article>
+        <article class="card"><span class="num">02</span><img src="img/exp-sake.webp" alt="" onerror="this.remove()"><div class="ph" style="background:#1d3a33"><div class="thumb" data-plate="1"></div></div><h3>Sake y coctelería</h3><p>Té verde de la casa, sakes y cócteles de autor para cada pieza.</p></article>
+        <article class="card"><span class="num">03</span><img src="img/exp-delivery.webp" alt="" onerror="this.remove()"><div class="ph" style="background:#3a2f12"><div class="thumb" data-plate="4"></div></div><h3>Delivery</h3><p>Tus rolls favoritos en casa, en El Morro, Lechería y Barcelona.</p></article>
+        <article class="card"><span class="num">04</span><img src="img/exp-eventos.webp" alt="" onerror="this.remove()"><div class="ph" style="background:#1f3a5f"><div class="thumb" data-plate="3"></div></div><h3>Eventos privados</h3><p>Cumpleaños, empresas y celebraciones con menú a medida.</p></article>
+        <article class="card"><span class="num">05</span><img src="img/ambiente-barra.webp" alt="" onerror="this.remove()"><div class="ph" style="background:#26232B"><div class="thumb" data-plate="5"></div></div><h3>Omakase</h3><p>La selección del chef, pieza a pieza, con lo mejor del día.</p></article>
+      </div>
+      <div class="hbar"><b id="hbar"></b></div>
+    </div>
+  </section>
+
+  <section class="blk"><div class="cta-band reveal"><div><span class="eyebrow" style="color:#fff;opacity:.85">Ven a conocernos</span><h2 class="h2 split">Te guardamos<br>la mejor mesa.</h2></div><a href="reservas.html" class="btn btn-light">Reservar →</a></div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script>
+/* manifesto words */
+const m = document.getElementById("manifesto");
+m.innerHTML = m.textContent.split(" ").map(w => `<span class="wd">${w}</span>`).join(" ");
+</script>
+<script src="assets/js/site.js"></script>
+<script>
+(() => {
+const words = [...document.querySelectorAll("#manifesto .wd")], man = document.getElementById("manifesto");
+const hs = document.getElementById("hscroll"), tr = document.getElementById("htrack"), bar = document.getElementById("hbar");
+const size = () => { hs.style.height = (tr.scrollWidth - innerWidth + innerHeight * 1.2) + "px"; };
+function tick(){
+  const r = man.getBoundingClientRect(), p = Math.min(Math.max((innerHeight*0.85 - r.top) / (r.height + innerHeight*0.4), 0), 1);
+  words.forEach((w,i) => w.classList.toggle("lit", i < p * words.length));
+  const total = hs.offsetHeight - innerHeight, q = Math.min(Math.max((scrollY - hs.offsetTop) / total, 0), 1);
+  tr.style.transform = `translateX(${-q * Math.max(tr.scrollWidth - innerWidth, 0)}px)`;
+  bar.style.transform = `scaleX(${q})`;
+  requestAnimationFrame(tick);
+}
+size(); addEventListener("resize", size); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
