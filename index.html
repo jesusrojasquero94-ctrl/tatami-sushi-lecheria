@@ -36,7 +36,7 @@
 .floaters{position:absolute;inset:0;pointer-events:none}
 .fl{position:absolute;left:0;top:0;width:var(--s);will-change:transform,filter;pointer-events:none}
 .fl img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
-.fl.far{z-index:1;opacity:.75}.fl.mid{z-index:3}.fl.near{z-index:7}
+.fl.far{z-index:1;opacity:.9}.fl.mid{z-index:3}.fl.near{z-index:7}
 .stage-layer{position:absolute;inset:0;z-index:2}
 .chop{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none;will-change:transform}
 .chop img{position:absolute;max-width:none;filter:drop-shadow(-12px 30px 20px rgba(0,0,0,.6))}
@@ -278,7 +278,7 @@ function spawnIngredients(d, di){
     const rf = {near:R(1.15,1.45), mid:R(.98,1.25), far:R(.7,1.15)}[depth];
     const size = Math.round(g.R * R(.2,.3) * dz);
     const el = document.createElement("div"); el.className = "fl " + depth; el.style.setProperty("--s", size + "px");
-    if (depth !== "mid") el.style.filter = `blur(${depth === "near" ? 3.5 : 1.6}px)`;
+    if (depth !== "mid") el.style.filter = `blur(${depth === "near" ? 1 : .6}px)`;
     el.innerHTML = `<img src="img/ing/${name}.webp" alt="">`;
     floaters.appendChild(el);
     parts.push({el, a, rf, size, dz, x: g.cx, y: g.cy, vx: Math.cos(a)*R(7,11)*dz, vy: Math.sin(a)*R(7,11)*dz - 2,
