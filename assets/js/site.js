@@ -3,7 +3,7 @@
 const {DISHES, plateSVG} = window.T;
 const page = document.body.dataset.page;
 /* QIU Agency disclaimer: pon aquí el RIF de QIU Capital Group */
-const QIU_RIF = "";
+const QIU_RIF = "J-50880192-0";
 const links = [["index.html","Inicio","home"],["menu.html","Menú","menu"],["nosotros.html","Nosotros","about"],["reservas.html","Reservas","reserve"]];
 
 const ICON = {
