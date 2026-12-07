@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=1796656169">
 <style>
 .cats{position:sticky;top:76px;z-index:30;display:flex;gap:8px;padding:14px var(--pad);background:rgba(14,13,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .cats a{flex:none;padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:500;transition:all .25s}
@@ -50,7 +50,7 @@
   <p class="note">Platos de muestra para la propuesta. Precios y disponibilidad se confirman con el restaurante.</p>
   <section class="blk"><div class="cta-band reveal"><div><span class="eyebrow" style="color:#fff;opacity:.85">¿Ya sabes qué pedir?</span><h2 class="h2 split">Reserva<br>tu mesa.</h2></div><a href="reservas.html" class="btn btn-light">Reservar →</a></div></section>
 </main>
-<script src="assets/js/data.js"></script>
+<script src="assets/js/data.js?v=1796656169"></script>
 <script>
 (() => {
 const {MENU} = window.T;
@@ -68,7 +68,7 @@ document.getElementById("sections").innerHTML = cats.map((c,ci) => `
   </section>`).join("");
 })();
 </script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=1796656169"></script>
 <script>
 (() => {
 const links = [...document.querySelectorAll("#cats a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
